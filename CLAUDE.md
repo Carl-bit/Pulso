@@ -35,13 +35,15 @@ Presentacion + interaccion de audiencia + analisis en tiempo real, en una sola i
    - Admin UI local: http://127.0.0.1:8090/_/
 
 2. DEV (VPS, integracion)
-   - Contenedor pulso-pb-dev -> puerto 8091, volumen /srv/pulso/pb_data_dev.
+   - Contenedor pulso-pb-dev -> puerto 127.0.0.1:8092 (8091 lo ocupa ntfy en el VPS).
+   - Repo clonado en /var/data/pulso/Pulso (disco sda4 con espacio; / esta al 95%).
+   - Volumen: pb_data_dev/ dentro del repo (gitignoreado), montado relativo desde infra/.
    - pb_hooks/ y pb_migrations/ montados desde el repo clonado en el VPS.
    - Uso: datos compartidos de prueba y pruebas con celulares reales via tunnel
      (api-dev.DOMINIO). Los telefonos NO alcanzan el localhost de Windows.
 
 3. PROD (VPS)
-   - Contenedor pulso-pb-prod -> puerto 8090, volumen /srv/pulso/pb_data_prod.
+   - Contenedor pulso-pb-prod -> puerto 127.0.0.1:8090, volumen pb_data_prod/ del repo.
    - Frontend build estatico servido por Caddy/nginx en contenedor.
    - Tunnel: api.DOMINIO (backend), app.DOMINIO (frontend).
 
@@ -149,8 +151,8 @@ Windows:
 - Backend local: cd backend && .\pocketbase.exe serve --dir=pb_data_local --hooksDir=pb_hooks --migrationsDir=pb_migrations
 - Frontend: pnpm dev / pnpm build / pnpm lint / pnpm typecheck
 
-VPS:
-- Levantar: cd /srv/pulso && docker compose up -d
+VPS (el / del VPS esta casi lleno: usar TMPDIR en sda4 al hacer build):
+- Levantar: cd /var/data/pulso/Pulso && TMPDIR=/var/tmp docker compose -f infra/docker-compose.yml up -d
 - Logs dev: docker logs -f pulso-pb-dev
 - Restart tras pull de hooks/migraciones: docker restart pulso-pb-dev
 

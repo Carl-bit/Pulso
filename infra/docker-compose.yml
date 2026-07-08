@@ -12,12 +12,14 @@ services:
   pulso-pb-dev:
     <<: *pb-base
     container_name: pulso-pb-dev
-    # 127.0.0.1: only reachable from the host; Cloudflare Tunnel (cloudflared
-    # on the host) exposes it as api-dev.DOMINIO.
+    # 8091 is taken by ntfy on this VPS. 127.0.0.1: only reachable from the
+    # host; Cloudflare Tunnel exposes it as api-dev.DOMINIO.
     ports:
-      - "127.0.0.1:8091:8090"
+      - "127.0.0.1:8092:8090"
     volumes:
-      - /srv/pulso/pb_data_dev:/pb_data
+      # Relative to infra/ -> <repo>/pb_data_dev (gitignored). Keeps data on
+      # the same disk as the repo clone; never use absolute paths on /.
+      - ../pb_data_dev:/pb_data
       # Read-only: schema/hooks changes are NEVER made on the VPS, only via
       # git pull + docker restart (see FLUJO SCHEMA in CLAUDE.md).
       - ../backend/pb_hooks:/pb_hooks:ro
@@ -30,6 +32,6 @@ services:
     ports:
       - "127.0.0.1:8090:8090"
     volumes:
-      - /srv/pulso/pb_data_prod:/pb_data
+      - ../pb_data_prod:/pb_data
       - ../backend/pb_hooks:/pb_hooks:ro
       - ../backend/pb_migrations:/pb_migrations:ro
