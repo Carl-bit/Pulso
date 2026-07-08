@@ -1,0 +1,14 @@
+# PocketBase local (Windows)
+backend/pocketbase.exe
+backend/pb_data_local/
+
+# Datos VPS (el repo se clona en /srv/pulso, los volumenes viven al lado)
+pb_data_dev/
+pb_data_prod/
+
+# Node
+node_modules/
+dist/
+
+# Entorno
+.env*
