@@ -6,50 +6,56 @@ Regla: no iniciar una fase sin cerrar los criterios de la anterior.
 
 ## FASE 0 - Infraestructura, scaffold y capa mock
 
-- [ ] Repo git con estructura de CLAUDE.md (backend/, frontend/, infra/) + .gitignore
+- [x] Repo git con estructura de CLAUDE.md (backend/, frontend/, infra/) + .gitignore
       (pocketbase.exe, pb_data_local/, node_modules, dist, .env*)
-- [ ] Backend local Windows: descargar pocketbase.exe en backend/, arrancar con flags
+- [x] Backend local Windows: descargar pocketbase.exe en backend/, arrancar con flags
       de CLAUDE.md, crear superuser, verificar Admin UI local
-- [ ] VPS: docker-compose.yml con pulso-pb-dev (8091) y pulso-pb-prod (8090, profile prod),
-      volumenes separados, pb_hooks/pb_migrations montados desde el repo
-- [ ] Cloudflare Tunnel: api-dev.DOMINIO -> 8091 (prod espera a Fase 6)
-- [ ] Frontend: scaffold Vite + React + TS + Tailwind + router + zustand
-- [ ] Capa de servicios: interfaz DataProvider + adapter mock (fixtures de 2
-      presentaciones de ejemplo con los 5 types, latencia y realtime simulados)
-- [ ] Wireframes rapidos en Excalidraw (self-hosted): dashboard, editor, present, join
+- [x] VPS: docker-compose.yml con pulso-pb-dev (8092, 8091 lo ocupa ntfy) y
+      pulso-pb-prod (8090, profile prod), volumenes separados, pb_hooks/pb_migrations
+      montados desde el repo
+- [x] Cloudflare Tunnel: api-dev.DOMINIO -> 8092 (prod espera a Fase 6)
+- [x] Frontend: scaffold Vite + React 18 + TS + Tailwind v4 + router + zustand
+- [x] Capa de servicios: interfaz DataProvider + adapter mock (fixtures de 2
+      presentaciones de ejemplo con los 5 types, latencia y realtime simulados;
+      sync entre pestanas via localStorage + BroadcastChannel)
+- [x] Wireframes: hechos en Claude Design (proyecto Pulso) en vez de Excalidraw
 
 Criterio de salida: pnpm dev levanta la app con VITE_DATA_SOURCE=mock y el
 sandbox local de PB responde en 127.0.0.1:8090 (aunque aun no se use).
 
 ## FASE 1 - Maqueta UI completa (design-first, 100% mock)
 
-- [ ] Landing / con input de codigo + estados de error (codigo invalido)
-- [ ] Auth fake (el mock acepta cualquier credencial) + guard de rutas /app/*
-- [ ] /app: listar/crear/duplicar/eliminar presentaciones
-- [ ] /app/editor/:id: lista de slides con drag para reordenar, preview central,
+- [x] Landing / con input de codigo + estados de error (codigo invalido)
+- [x] Auth fake (el mock acepta cualquier credencial) + guard de rutas /app/*
+- [x] /app: listar/crear/duplicar/eliminar presentaciones
+- [x] /app/editor/:id: lista de slides con drag para reordenar, preview central,
       panel de edicion por type. Los 5 types editables: content, poll, quiz
       (opciones + correcta + tiempo), wordcloud, rating (1-5 y NPS)
-- [ ] /app/present/:sessionId: lobby con QR + codigo + participantes llegando
+- [x] /app/present/:sessionId: lobby con QR + codigo + participantes llegando
       (simulados), controles (iniciar, anterior/siguiente, abrir/cerrar respuestas,
       revelar quiz, finalizar), graficos vivos con datos mock streaming:
       barras (poll/quiz), nube (wordcloud), promedio+distribucion (rating),
       leaderboard top 5 animado, contador respondieron X de Y
-- [ ] /join/:code: nickname, sala de espera, render del slide actual por type,
+- [x] /join/:code: nickname, sala de espera, render del slide actual por type,
       envio de respuesta, countdown de quiz, feedback tras revelacion,
       estados: respuestas cerradas, sesion finalizada, reconectando
-- [ ] Estilo definitivo: tema audiencia mobile-first, tema presentador proyector
+- [x] Estilo definitivo: tema audiencia mobile-first, tema presentador proyector
+      (paleta y tipografia Sora del proyecto de Claude Design, versiones A)
 
 Criterio de salida: demo clickeable de punta a punta (crear -> presentar ->
 participar en otra pestana) sin una linea de backend real.
 
 ## FASE 2 - Backend nucleo (schema, auth, CRUD)
 
-- [ ] Migraciones (generadas en LOCAL, commiteadas): users, presentations, slides
-      con API rules; aplicadas en VPS dev via restart
-- [ ] Adapter pb: auth real (authWithPassword, registro, persistencia authStore, logout)
-- [ ] Adapter pb: CRUD presentations/slides (incluye subida de imagenes a PB)
-- [ ] Script/seed: poblar dev con los fixtures del mock
-- [ ] Swap por env: VITE_DATA_SOURCE=pb con VITE_PB_URL local y luego api-dev
+- [~] Migraciones: presentations + slides con API rules (users es la coleccion auth
+      built-in). Aplicadas y verificadas en LOCAL; falta git pull + restart en VPS dev
+- [x] Adapter pb: auth real (authWithPassword, registro, persistencia authStore, logout)
+- [~] Adapter pb: CRUD presentations/slides completo. Imagenes: campo file en schema
+      listo, falta UI de subida (la toolbar del editor sigue siendo esqueleto)
+- [x] Script/seed: pnpm seed (tsx) puebla cualquier instancia con los fixtures del mock;
+      probado en local. Para dev: PB_URL=https://api-dev.DOMINIO
+- [~] Swap por env: pnpm dev:pb usa .env.pb (VITE_DATA_SOURCE=pb, URL local);
+      falta validar contra api-dev tras aplicar migraciones en el VPS
 
 Criterio de salida: dashboard y editor operan identicos en mock y en pb
 (local y api-dev), sin cambios en componentes.

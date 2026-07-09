@@ -10,5 +10,7 @@ pb_data_prod/
 node_modules/
 dist/
 
-# Entorno
+# Entorno (la .env.development de ejemplo si se versiona: solo flags, sin secretos)
 .env*
+!frontend/.env.development
+!frontend/.env.pb

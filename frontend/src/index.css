@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", system-ui, sans-serif;
+
+  /* Pulso palette (from the Claude Design project) */
+  --color-ink: #16232e;
+  --color-muted: #5c6b7a;
+  --color-faint: #8fa1b3;
+  --color-canvas: #f7f9fb;
+  --color-canvas-2: #eef1f5;
+
+  --color-primary: #2a6fdb;
+  --color-primary-deep: #1d54ad;
+  --color-primary-soft: #eef4fd;
+
+  --color-mint: #7cc4a0;
+  --color-mint-ink: #103121;
+  --color-success: #2f8f66;
+  --color-success-deep: #236f4f;
+  --color-success-soft: #eaf5ef;
+
+  --color-amber: #e0a43c;
+  --color-amber-ink: #3a2a08;
+  --color-rose: #c95d63;
+
+  /* Dark (projector / audience) surfaces */
+  --color-night: #101923;
+  --color-night-2: #1f2e3d;
+  --color-night-3: #3d4c5c;
+  --color-quiz-night: #1d3a2c;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--rot, 0deg));
+  }
+}
+
+.animate-rise {
+  animation: rise 0.5s ease;
+}
+
+.animate-float {
+  animation: float-y 8s ease-in-out infinite;
+}
